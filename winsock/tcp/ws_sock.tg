@@ -1,8 +1,7 @@
 # tigr-winsock / ws_sock.tg
 #
 # Native TCP sockets for Tigr programs on Windows x64, written in Tigr over
-# the FFI (ws2_32.dll). Native builds only (`tigr build`): `tigr run` has no
-# `@extern` calls. IPv4 and TCP only. See README.md for the full API, the
+# the FFI (ws2_32.dll). IPv4 and TCP only. See winsock/docs/ for the API, the
 # error model and the structure layouts.
 #
 # Conventions

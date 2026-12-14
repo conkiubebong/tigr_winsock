@@ -1,6 +1,6 @@
 # tigr-winsock
 
-Native IPv4 TCP sockets and ADB host-protocol transport for Tigr programs on Windows x64. Built on `ws2_32.dll` (Winsock2). All sockets are non-blocking; operations use explicit timeouts.
+Native IPv4 TCP sockets and ADB host protocol transport for Tigr on Windows x64, written over `ws2_32.dll`. Sockets are non-blocking; waiting uses explicit timeouts and deadlines. Windows x64 is the only supported platform.
 
 ## Install
 
@@ -10,84 +10,34 @@ daomai install tigr-winsock
 
 ## Quick start
 
+A loopback connection with both ends in one program. It prints `hello`.
+
 ```tigr
-from winsock import ws_connect, ws_send_text, ws_recv_exact, ws_close, ws_deadline, ws_init
-import winsock
+from ws_sock import ws_listen, ws_local_port, ws_connect, ws_accept, ws_send_text, ws_recv_exact, ws_deadline, ws_close
 
-ws_init()
-fd = ws_connect("93.184.216.34", 80, 3000)   # connect with 3-second timeout
-if fd >= 0:
-    dl = ws_deadline(5000)
-    ws_send_text(fd, "GET / HTTP/1.0\r\nHost: example.com\r\n\r\n", dl)
-    buf = bytearray(4096)
-    n = ws_recv_exact(fd, buf, 0, 4096, dl)
-    ws_close(fd)
+def main() -> None:
+    lfd: int = ws_listen(0)                      # 127.0.0.1, any free port
+    cfd: int = ws_connect("127.0.0.1", ws_local_port(lfd), 3000)
+    sfd: int = ws_accept(lfd, 3000)
+    ws_send_text(cfd, "hello", ws_deadline(1000))
+    buf: bytearray = bytearray(5)
+    if ws_recv_exact(sfd, buf, 0, 5, ws_deadline(1000)) == 5:
+        print(buf.decode_utf8(5))
+    ws_close(cfd)
+    ws_close(sfd)
+    ws_close(lfd)
 
-# ADB transport
-from winsock import adb_connect
-fd = adb_connect(5037, 2000)
+main()
 ```
 
-## API
+Every call returns an `int`: `r >= 0` is success, `r < 0` is an error code. Real programs check each result.
 
-### `ws_init() -> int`
-Initialize Winsock 2.2 for the process (calls `WSAStartup` once). Returns 0 on success, `-code` on failure. Called automatically by socket-creating functions; calling it yourself is optional.
+## Imports
 
-### `ws_connect(host: str, port: int, timeout_ms: int) -> int`
-Connect to `host:port` with a timeout. Returns a socket fd >= 0, or `-code` on failure.
+| Import | Gives | Page |
+|---|---|---|
+| `ws_sock` | the whole socket API: connect, listen, send, receive, `WsPoller`, error codes | [TCP sockets](winsock/docs/tcp.md), [Polling](winsock/docs/polling.md), [Errors](winsock/docs/errors.md) |
+| `adb_transport` | requests and replies to a local ADB server | [ADB transport](winsock/docs/adb.md) |
+| `winsock` | short entry with only `WsPoller`, `ws_connect`, `ws_listen`, `ws_close`, `adb_connect` | [Getting started](winsock/docs/getting-started.md) |
 
-### `ws_listen(port: int) -> int`
-Create a TCP listening socket on `0.0.0.0:port`. Returns the listening fd >= 0, or `-code`.
-
-### `ws_listen_on(host: str, port: int, backlog: int) -> int`
-Create a listening socket bound to a specific address.
-
-### `ws_close(fd: int) -> int`
-Close a socket. Returns 0 or `-code`.
-
-### `ws_send_all(fd: int, buf: bytearray, off: int, n: int, deadline_ms: int) -> int`
-Send exactly `n` bytes from `buf[off:]` before `deadline_ms`. Returns `n` or `-code`.
-
-### `ws_recv_exact(fd: int, buf: bytearray, off: int, n: int, deadline_ms: int) -> int`
-Receive exactly `n` bytes into `buf[off:]` before `deadline_ms`. Returns `n` or `-code`.
-
-### `ws_send_some(fd: int, buf: bytearray, off: int, n: int) -> int`
-One non-blocking send attempt. Returns bytes sent (>= 0) or `-code`.
-
-### `ws_recv_some(fd: int, buf: bytearray, off: int, cap: int, timeout_ms: int) -> int`
-One receive attempt with a relative timeout. Returns bytes received (>= 0) or `-code`.
-
-### `ws_send_text(fd: int, text: str, deadline_ms: int) -> int`
-Send a UTF-8 string. Returns the number of bytes sent or `-code`.
-
-### `ws_now_ms() -> int`
-Monotonic clock in milliseconds.
-
-### `ws_deadline(timeout_ms: int) -> int`
-Return an absolute deadline `timeout_ms` milliseconds from now. A negative timeout returns -1 (no deadline).
-
-### `ws_err_name(r: int) -> str`
-Return the short name of a result code: `"OK"` for `r >= 0`, else the WSA constant name.
-
-### `WsPoller`
-Poll multiple sockets for readiness (`WSAPoll`). `add(fd, token, interest)`, `set(fd, interest)`, `remove(fd)`, `poll(timeout_ms) -> list`.
-
-### `adb_connect(port: int, timeout_ms: int) -> int`
-Connect to the ADB server on `127.0.0.1:port` and set `TCP_NODELAY`. Returns a socket fd >= 0 or `-code`.
-
-### Constants
-`WS_WANT_READ`, `WS_WANT_WRITE` — interest flags for `WsPoller`.
-`WS_E_EOF` — peer closed before the requested bytes arrived.
-`WS_E_BADADDR` — unresolvable address text.
-Common WSA error codes: `WSAETIMEDOUT`, `WSAECONNREFUSED`, `WSAECONNRESET`, and others.
-
-## Platform support
-
-| Platform | Status |
-|----------|--------|
-| Windows x64 | ✅ |
-| Linux x64 | ❌ |
-| Android ARM64 | ❌ |
-
-## License
-MIT or Apache-2.0 — see LICENSE files.
+Full index: [winsock/docs/README.md](winsock/docs/README.md). Licence: [MIT](winsock/LICENSE-MIT) or [Apache-2.0](winsock/LICENSE-APACHE).
