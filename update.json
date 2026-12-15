@@ -1,6 +1,10 @@
 {
   "name": "tigr_winsock",
   "description": "Native IPv4 TCP sockets and ADB host protocol transport for Windows x64.",
+  "summary": "Native non-blocking IPv4 TCP sockets over ws2_32.dll with timeouts and deadlines, plus ADB host protocol transport; Windows x64 only.",
+  "domain": "networking",
+  "use_when": "Use it for Windows-only IPv4 TCP or talking to the ADB server; for portable sockets use tigr_net.",
+  "keywords": ["winsock", "ws2_32", "tcp", "socket", "adb", "ipv4", "windows", "non-blocking"],
   "latest": "v0.3.0",
   "versions": {
     "v0.1.2": {
