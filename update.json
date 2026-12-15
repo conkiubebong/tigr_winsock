@@ -1,7 +1,7 @@
 {
   "name": "tigr_winsock",
   "description": "Native IPv4 TCP sockets and ADB host protocol transport for Windows x64.",
-  "latest": "v0.2.0",
+  "latest": "v0.3.0",
   "versions": {
     "v0.1.2": {
       "dependencies": {
@@ -19,6 +19,14 @@
       "dependencies": {
         "tigr-bytesutil": "v0.1.5",
         "tigr-adb": "v0.1.6"
+      }
+    },
+    "v0.3.0": {
+      "url": "https://github.com/conkiubebong/tigr_winsock/releases/download/v0.3.0/tigr_winsock-v0.3.0.zip",
+      "sha256": "b81de513dec496f446a95c99a5479cf3718434a2b1350b2b1f622d1a0caa2b68",
+      "date": "2026-12-15",
+      "dependencies": {
+        "tigr_adb": "v0.2.0"
       }
     }
   },
