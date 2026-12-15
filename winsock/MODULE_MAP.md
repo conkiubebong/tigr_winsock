@@ -1,12 +1,12 @@
 # Module map
 
-Generated from the current .tg source tree for **tigr-winsock**.
+Generated from the current .tg source tree for **tigr_winsock**.
 
-- Distribution: `tigr-winsock`. Import names: `winsock`, `ws_sock`, `adb_transport`.
+- Distribution: `tigr_winsock`. Import names: `winsock`, `ws_sock`, `adb_transport`.
 
 ## Capabilities
 
-Install with `daomai install tigr-winsock`. Imports: `winsock`, `ws_sock`, `adb_transport`. Depends on `tigr-bytesutil` and `tigr-adb`. Uses Windows Winsock. Verified targets: Windows x64 native. See the [documentation](docs/README.md).
+Install with `daomai install tigr_winsock`. Imports: `winsock`, `ws_sock`, `adb_transport`. Depends on `tigr_bytesutil` and `tigr_adb`. Uses Windows Winsock. Verified targets: Windows x64 native. See the [documentation](docs/README.md).
 
 | Task | Public API | Source owner |
 | --- | --- | --- |
@@ -16,7 +16,7 @@ Install with `daomai install tigr-winsock`. Imports: `winsock`, `ws_sock`, `adb_
 
 The socket wrapper supports IPv4 TCP and single-threaded polling. Its ADB helpers connect to a local host service.
 
-Direct imports of this module's sources: `mem` and `time` (compiler built-ins). The ADB part (`winsock/adb/adb_transport.tg`) depends on `tigr-adb` (`hostproto`), which uses `tigr-bytesutil`.
+Direct imports of this module's sources: `mem` and `time` (compiler built-ins). The ADB part (`winsock/adb/adb_transport.tg`) depends on `tigr_adb` (`hostproto`), which uses `tigr_bytesutil`.
 
 ## Source ownership
 

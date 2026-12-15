@@ -1,11 +1,11 @@
-# tigr-winsock
+# tigr_winsock
 
 Native IPv4 TCP sockets and ADB host protocol transport for Tigr on Windows x64, written over `ws2_32.dll`. Sockets are non-blocking; waiting uses explicit timeouts and deadlines. Windows x64 is the only supported platform.
 
 ## Install
 
 ```
-daomai install tigr-winsock
+daomai install tigr_winsock
 ```
 
 ## Quick start

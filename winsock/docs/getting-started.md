@@ -3,10 +3,10 @@
 ## Install
 
 ```
-daomai install tigr-winsock
+daomai install tigr_winsock
 ```
 
-The module depends on `tigr-adb` and `tigr-bytesutil` (used by the ADB part). The released package declares both.
+The module depends on `tigr_adb` and `tigr_bytesutil` (used by the ADB part). The released package declares both.
 
 ## Imports
 

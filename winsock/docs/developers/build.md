@@ -1,9 +1,9 @@
 # Build and test
 
-Building from a source checkout needs `tigr-bytesutil` and `tigr-adb`, either installed or given as source folders with `--path`:
+Building from a source checkout needs `tigr_bytesutil` and `tigr_adb`, either installed or given as source folders with `--path`:
 
 ```
-daomai build app.tg --path <tigr-winsock> --path <tigr-adb> --path <tigr-bytesutil> -o app.exe
+daomai build app.tg --path <tigr_winsock> --path <tigr_adb> --path <tigr_bytesutil> -o app.exe
 ```
 
 ## Tests
@@ -11,7 +11,7 @@ daomai build app.tg --path <tigr-winsock> --path <tigr-adb> --path <tigr-bytesut
 Run from the repository root in PowerShell:
 
 ```
-powershell -NoProfile -ExecutionPolicy Bypass -File tests\run_tests.ps1 -Daomai daomai.exe -BytesutilDir <tigr-bytesutil> -AdbDir <tigr-adb>
+powershell -NoProfile -ExecutionPolicy Bypass -File tests\run_tests.ps1 -Daomai daomai.exe -BytesutilDir <tigr_bytesutil> -AdbDir <tigr_adb>
 ```
 
 It builds and runs four programs against loopback sockets on ports the system picks: basics, 50 connections, a 6 MiB echo, and the ADB functions against a fake server inside the test.

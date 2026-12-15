@@ -1,4 +1,4 @@
-# tigr-winsock documentation
+# tigr_winsock documentation
 
 - [Getting started](getting-started.md): install, the three imports, building a program.
 - [TCP sockets](tcp.md): connect, listen, accept, send, receive, timeouts and deadlines.

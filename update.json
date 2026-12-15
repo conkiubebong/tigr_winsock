@@ -1,5 +1,5 @@
 {
-  "name": "tigr-winsock",
+  "name": "tigr_winsock",
   "description": "Native IPv4 TCP sockets and ADB host protocol transport for Windows x64.",
   "latest": "v0.2.0",
   "versions": {

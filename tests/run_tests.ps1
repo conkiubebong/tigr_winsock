@@ -1,12 +1,14 @@
-# Runs every test of tigr-winsock (Windows x64 native builds against real loopback sockets).
+# Runs every test of tigr_winsock (Windows x64 native builds against real loopback sockets).
 #   powershell -NoProfile -ExecutionPolicy Bypass -File tests\run_tests.ps1 -Daomai path\to\daomai.exe `
-#       -BytesutilDir E:\github\tigr-bytesutil -AdbDir E:\github\tigr-adb
-# The ADB transport test needs the sources of tigr-bytesutil and tigr-adb (or installed modules in modules/).
+#       -BytesutilDir E:\github\tigr_bytesutil -AdbDir E:\github\tigr_adb
+# The ADB transport test needs the sources of tigr_bytesutil and tigr_adb (sibling checkouts by default).
 param([string]$Daomai = $(if ($env:DAOMAI) { $env:DAOMAI } else { 'daomai' }), [string]$BytesutilDir = '', [string]$AdbDir = '')
 $root = Split-Path -Parent $PSScriptRoot
 $tmp = Join-Path ([IO.Path]::GetTempPath()) ('tigr-winsock-tests-' + [Guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Force $tmp | Out-Null
 Set-Location $root
+if ($BytesutilDir -eq '') { $BytesutilDir = Join-Path (Split-Path -Parent $root) 'tigr_bytesutil' }
+if ($AdbDir -eq '') { $AdbDir = Join-Path (Split-Path -Parent $root) 'tigr_adb' }
 $paths = @('--path', $root, '--path', "$root\tests")
 foreach ($d in @($BytesutilDir, $AdbDir)) {
     if ($d -ne '') {

@@ -64,4 +64,4 @@ Close connections with `ws_close` from `ws_sock`.
 
 For a device service, call `adb_request(fd, "host:transport-id:<id>", deadline)` and then `adb_request(fd, "<service>", deadline)` on the same connection. After the second `OKAY` the socket is a raw byte stream: use `ws_recv_some` and `ws_send_all`. The tests cover the framing of the transport request against a fake server, not a real device service.
 
-The framing functions come from `hostproto` in `tigr-adb`.
+The framing functions come from `hostproto` in `tigr_adb`.
