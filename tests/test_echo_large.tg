@@ -1,4 +1,4 @@
-# tigr-winsock / test_echo_large.tg - a 6 MiB payload echoed through a loopback
+# tigr_winsock / test_echo_large.tg - a 6 MiB payload echoed through a loopback
 # connection, both ends in this process, driven by one WsPoller loop. Sends,
 # reads and echoes use odd chunk sizes (1 byte .. 64 KiB + 1), never blocking:
 # every transfer is ws_send_some / ws_recv_some(timeout 0) after the poller

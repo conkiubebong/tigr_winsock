@@ -1,4 +1,4 @@
-# tigr-winsock / test_many.tg - 50 simultaneous loopback connections driven
+# tigr_winsock / test_many.tg - 50 simultaneous loopback connections driven
 # through one WsPoller loop: every client sends a distinct 3000-byte message,
 # the server side echoes each one, every client checks its own echo. Then the
 # server closes every connection and the poller must report each client as

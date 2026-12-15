@@ -1,8 +1,8 @@
-# tigr-winsock / adb_transport.tg
+# tigr_winsock / adb_transport.tg
 #
 # The adb host "smart socket" protocol (desktop -> adb server, see
 # VIDEO_PIPELINE_STUDY.md 2.1) over real sockets: ws_sock for the bytes,
-# tigr-adb's hostproto.tg for the framing (request = 4 lowercase hex digits
+# tigr_adb's hostproto.tg for the framing (request = 4 lowercase hex digits
 # of the length + the command; reply = "OKAY" or "FAIL", host queries then
 # carry 4 hex digits + text). Every read and write has a deadline; failures
 # are results (see ws_sock's error model), never traps.

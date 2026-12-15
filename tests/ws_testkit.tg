@@ -1,4 +1,4 @@
-# tigr-winsock / ws_testkit.tg - pass/fail counters shared by the test programs.
+# tigr_winsock / ws_testkit.tg - pass/fail counters shared by the test programs.
 
 import sys
 

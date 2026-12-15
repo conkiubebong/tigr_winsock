@@ -1,4 +1,4 @@
-# tigr-winsock / ws_sock.tg
+# tigr_winsock / ws_sock.tg
 #
 # Native TCP sockets for Tigr programs on Windows x64, written in Tigr over
 # the FFI (ws2_32.dll). IPv4 and TCP only. See winsock/docs/ for the API, the

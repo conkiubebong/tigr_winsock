@@ -1,4 +1,4 @@
-# tigr-winsock / test_basic.tg - startup, address parsing, listen/connect/accept
+# tigr_winsock / test_basic.tg - startup, address parsing, listen/connect/accept
 # on loopback, TCP_NODELAY, small echo, partial reads, recv timeout, refused
 # connect, peer close. Native only: `tigr build test_basic.tg -o out\test_basic.exe`.
 

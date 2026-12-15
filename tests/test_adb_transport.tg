@@ -1,4 +1,4 @@
-# tigr-winsock / test_adb_transport.tg - adb_transport against a fake adb
+# tigr_winsock / test_adb_transport.tg - adb_transport against a fake adb
 # server in this process (a loopback listener on an ephemeral port): framing
 # of the request on the wire, OKAY + payload, FAIL + message, OKAY without
 # payload, a garbage status, a server that closes mid-reply, a server that

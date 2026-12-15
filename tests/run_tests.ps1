@@ -4,7 +4,7 @@
 # The ADB transport test needs the sources of tigr_bytesutil and tigr_adb (sibling checkouts by default).
 param([string]$Daomai = $(if ($env:DAOMAI) { $env:DAOMAI } else { 'daomai' }), [string]$BytesutilDir = '', [string]$AdbDir = '')
 $root = Split-Path -Parent $PSScriptRoot
-$tmp = Join-Path ([IO.Path]::GetTempPath()) ('tigr-winsock-tests-' + [Guid]::NewGuid().ToString('N'))
+$tmp = Join-Path ([IO.Path]::GetTempPath()) ('tigr_winsock-tests-' + [Guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Force $tmp | Out-Null
 Set-Location $root
 if ($BytesutilDir -eq '') { $BytesutilDir = Join-Path (Split-Path -Parent $root) 'tigr_bytesutil' }

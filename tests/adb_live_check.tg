@@ -1,4 +1,4 @@
-# tigr-winsock / adb_live_check.tg - read-only live check against the adb
+# tigr_winsock / adb_live_check.tg - read-only live check against the adb
 # server of this PC.
 #
 # Rules: connect to 127.0.0.1:5037 only if the system listener table already
