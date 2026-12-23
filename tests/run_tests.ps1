@@ -7,6 +7,14 @@ $root = Split-Path -Parent $PSScriptRoot
 $tmp = Join-Path ([IO.Path]::GetTempPath()) ('tigr_winsock-tests-' + [Guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Force $tmp | Out-Null
 Set-Location $root
+# Test-only dependencies that update.json does not list: use the sibling checkout, else fetch the released tag.
+foreach ($dep in @(@{ Name = 'tigr_bytesutil'; Tag = 'v0.2.1' })) {
+    $sibling = Join-Path (Split-Path -Parent $root) $dep.Name
+    if (-not (Test-Path $sibling)) {
+        git clone --quiet --depth 1 --branch $dep.Tag "https://github.com/conkiubebong/$($dep.Name).git" $sibling
+        if ($LASTEXITCODE -ne 0) { Write-Host "cannot fetch $($dep.Name) $($dep.Tag)"; exit 1 }
+    }
+}
 if ($BytesutilDir -eq '') { $BytesutilDir = Join-Path (Split-Path -Parent $root) 'tigr_bytesutil' }
 if ($AdbDir -eq '') { $AdbDir = Join-Path (Split-Path -Parent $root) 'tigr_adb' }
 $paths = @('--path', $root, '--path', "$root\tests")
